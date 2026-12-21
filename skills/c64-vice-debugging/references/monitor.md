@@ -6,6 +6,19 @@ Checked against the `help` output of VICE 3.x (x64sc). Commands take hex by defa
 Agents run these headless with `c64.py mon PRG --seconds S -c CMD -c CMD ...` (see the
 `c64-toolchain` skill). One `-c` per command, in order.
 
+## VICE version notes (checked against VICE's NEWS, 3.9 and 3.10)
+
+- **3.9:** monitor registers are no longer imported lazily after a break. Export registers
+  before and import them after each monitor break if you change them (all earlier
+  releases behave the old way). `warp on` / `warp off` work as documented; `read`/`write`
+  are aliases of `load`/`store`; `memmap` can show reads of uninitialised RAM.
+- **3.10:** the binary monitor gained `CPUHISTORY_GET`; checkpoints that failed to trigger
+  in some cases are fixed; Apple silicon builds no longer ask for Rosetta. Command-line
+  options were renamed: `-virtualdevN` -> `-trapdeviceN`, `-iecdeviceN` -> `-busdeviceN`,
+  `-deviceN <type>` -> `-devicebackendN <type>`.
+- The monitor syntax used here (`break`, `prof`, `stopwatch`, RL/CY conditions) is not
+  mentioned in these two releases' NEWS; run `help` in your build if a command is rejected.
+
 ## Machine state
 
 | Command | Does |
