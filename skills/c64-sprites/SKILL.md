@@ -6,7 +6,7 @@ description: "Commodore 64 sprites in depth: pointers at screen+$3F8 and the VIC
 # C64 sprites
 
 Register bits and the pointer/bank rules are in the `c64-hardware` skill
-(`references/vic-ii.md`). This skill is what happens **when you use them hard**. NTSC first
+(its vic-ii.md reference). This skill is what happens **when you use them hard**. NTSC first
 (65 cycles x 263 lines = 17095/frame), PAL (63 x 312 = 19656) second.
 
 ## Start from the multiplexer template
@@ -36,7 +36,7 @@ Design and numbers: `references/multiplexing.md`. Cycle stealing: `references/sp
 4. **Never rewrite a sprite's X/Y/pointer while it is being drawn**: the change takes
    effect mid-shape (cut, shifted or swapped image). Reuse a slot only from line Y+22 on.
 5. **Y < 56 gets a ghost twin on PAL when the bottom border is open** (see the
-   `c64-demo-framework` skill's `references/borders-and-blanking.md`). Keep Y >= 56.
+   `c64-demo-framework` skill's borders-and-blanking reference). Keep Y >= 56.
 6. **Collision registers** `$D01E/$D01F` clear on read: read once per frame into a
    variable, test bits from the copy. They say *which sprites*, not where. Pixel-exact or
    per-pair work is software (box tests, using the Y-sorted list to stop early).
