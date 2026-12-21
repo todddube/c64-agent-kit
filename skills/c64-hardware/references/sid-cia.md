@@ -6,7 +6,7 @@ Per voice *n* (voice 1 base `$D400`, voice 2 `$D407`, voice 3 `$D40E`):
 
 | Offset | Register | Meaning |
 |---|---|---|
-| +0 / +1 | FREQ lo / hi | 16-bit frequency. `Fout = FREQ * clock / 16777216` (PAL clock 985248 Hz, NTSC 1022730 Hz) |
+| +0 / +1 | FREQ lo / hi | 16-bit frequency. `Fout = FREQ * clock / 16777216` (PAL clock 985248 Hz, NTSC 1022727 Hz (14.31818 MHz / 14)) |
 | +2 / +3 | PW lo / hi | 12-bit pulse width; `$800` = square. Only used by the pulse waveform |
 | +4 | CONTROL | bit 7 noise, 6 pulse, 5 sawtooth, 4 triangle, 3 test, 2 ring mod, 1 sync, **0 gate** |
 | +5 | ATTACK/DECAY | attack in the high nibble, decay in the low nibble (0 fastest, 15 slowest) |

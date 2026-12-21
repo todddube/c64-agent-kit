@@ -21,6 +21,11 @@ By RetroDubTRVA.
 | [`c64-code-review`](skills/c64-code-review/SKILL.md) | a hardware-correctness review against a fixed checklist, with STATIC / MEASURED / FOLLOW-UP modes |
 | [`c64-vice-debugging`](skills/c64-vice-debugging/SKILL.md) | breakpoints conditioned on raster line and cycle, cycle stopwatch, profiler, CPU history, labels from your build; symptom → cause table |
 | [`c64-disassembly`](skills/c64-disassembly/SKILL.md) | binary → KickAssembler source that rebuilds byte-identical, unpacking, separating code from data, Regenerator 2000's MCP server |
+| [`c64-sprites`](skills/c64-sprites/SKILL.md) | sprite hardware in depth, DMA cost, Y-sorted multiplexing past 8 sprites, collisions, borders, animation tables, with a building multiplexer template |
+| [`c64-sid-music`](skills/c64-sid-music/SKILL.md) | SID registers, waveforms, ADSR bug, filters, PAL and NTSC frequency tables (generated and checked), player design, SFX voice stealing, PSID format; a 3-voice player template |
+| [`c64-fli-graphics`](skills/c64-fli-graphics/SKILL.md) | FLI, AFLI, IFLI, FLD and DMA delay; cycle tables for NTSC and PAL; a stable-raster FLI template measured in VICE |
+| [`c64-game-architecture`](skills/c64-game-architecture/SKILL.md) | frame loop and state machines, entity pools, fixed point, input, collision, animation, data formats, genre patterns; a runnable game skeleton |
+| [`c64-scrolling-and-banking`](skills/c64-scrolling-and-banking/SKILL.md) | page flipping, hard and soft scrolling, tile maps, `$01`/`$DD00` banking and memory layout, d64 / Exomizer / release checklist; scroll template and release script |
 
 Plus [`agents/claude-code/c64-reviewer.md`](agents/claude-code/c64-reviewer.md), a Claude
 Code subagent that runs the review in its own context.

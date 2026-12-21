@@ -116,12 +116,65 @@ def test_toolchain(tmp):
     check("Regenerator export reassembles byte-identical", same, out)
 
 
+def test_skill_templates(tmp):
+    """Every standalone template under skills/*/templates builds; a few get a run-time check."""
+    if not (c64.locate("java") and c64.locate("kickass_jar")):
+        return skip("skill templates", "java or KickAss.jar not found")
+    includes = {"c64_constants.asm", "zeropage.asm", "main.asm"}   # main.asm: test_toolchain
+    built = {}
+    for name in sorted(os.listdir(os.path.join(KIT, "skills"))):
+        tdir = os.path.join(KIT, "skills", name, "templates")
+        if not os.path.isdir(tdir):
+            continue
+        for f in sorted(os.listdir(tdir)):
+            if not f.endswith(".asm") or f in includes:
+                continue
+            out_dir = os.path.join(tmp, name)
+            rc, out = run("build", os.path.join(tdir, f), "--odir", out_dir, "--vicesymbols")
+            check(f"{name}/{f} builds", rc == 0 and "Writing prg file" in out, out[-300:])
+            built[f] = os.path.join(out_dir, f[:-4] + ".prg")
+    gen = os.path.join(KIT, "skills", "c64-sid-music", "scripts", "gen_freq_tables.py")
+    if os.path.exists(gen):
+        r = subprocess.run([sys.executable, gen, "--check"], capture_output=True, text=True)
+        check("c64-sid-music: frequency tables self-check", r.returncode == 0 and "OK" in r.stdout, r.stdout + r.stderr)
+    if not c64.locate("x64sc"):
+        return skip("skill template runs", "x64sc not found")
+    prg = built.get("scroll_and_flip.asm")
+    if prg:
+        seen = []
+        for sec in ("2", "3"):
+            rc, out = run("peek", prg, "--seconds", sec, "--mem", "0004", "0004")
+            m = re.search(r">C:0004\s+([0-9a-f]{2})", out)
+            seen.append(m.group(1) if m else None)
+        check("c64-scrolling-and-banking: map column advances", None not in seen and seen[0] != seen[1], str(seen))
+    prg = built.get("sprite_mux.asm")
+    if prg:
+        rc, out = run("peek", prg, "--seconds", "8", "--mem", "d015", "d015", "--mem", "0006", "0006")
+        late = re.search(r">C:0006\s+([0-9a-f]{2})", out)
+        check("c64-sprites: 8 sprites enabled, at most 1 late frame (start-up)",
+              ">C:d015  ff" in out and late is not None and int(late.group(1), 16) <= 1, out[-200:])
+    prg = built.get("sid_player.asm")
+    if prg:
+        for std, flag in (("NTSC", "--ntsc"), ("PAL", "--pal")):
+            rc, out = run("peek", prg, "--seconds", "2", flag, "--mem", "d404", "d404")
+            check(f"c64-sid-music: voice 1 waveform set on {std}", rc == 0 and re.search(r">C:d404\s+[1-9a-f][0-9a-f]", out) is not None, out[-200:])
+    prg = built.get("fli_template.asm")
+    vs = os.path.join(tmp, "c64-fli-graphics", "fli_template.vs")
+    if prg and os.path.exists(vs):
+        for std, flag, label, want in (("NTSC", "--ntsc", ".kernel_ntsc", "51/$033,  55/$37"),
+                                       ("PAL", "--pal", ".kernel_pal", "51/$033,  55/$37")):
+            rc, out = run("mon", prg, "--seconds", "3", flag, "--labels", vs,
+                          "-c", f"break exec {label}", "-c", "x", "-c", "x")
+            check(f"c64-fli-graphics: stable raster start on {std}", rc == 0 and out.count(want) >= 2, out[-300:])
+
+
 def main():
     test_metadata()
     test_vendor()
     if "--static" not in sys.argv:
         with tempfile.TemporaryDirectory() as tmp:
             test_toolchain(tmp)
+            test_skill_templates(tmp)
     print(f"\n{len(failures)} failure(s)" if failures else "\nall passed")
     sys.exit(1 if failures else 0)
 
