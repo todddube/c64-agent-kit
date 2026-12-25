@@ -267,7 +267,7 @@ def cmd_run(a):
     std = video(a)
     log_path = prg + "-vice.log"
     log = open(log_path, "w")
-    proc = spawn([x64sc, "-" + std, "-autostart", prg], log)
+    proc = spawn([x64sc, "+saveres", "-" + std, "-autostart", prg], log)
     print(f"VICE ({std}) pid {proc.pid}, log {log_path}")
     print("The log's 'Unknown disk image' / 'no CRT header' lines are autodetect probes; "
           "look for 'AUTOSTART: Loading PRG file'.")
@@ -281,7 +281,7 @@ def cmd_shot(a):
     x64sc = need("x64sc", "the VICE C64 emulator")
     prg, std = check_prg(a.prg), video(a)
     target = target_cycle(a, std)
-    subprocess.run([x64sc, "-" + std, "-warp", "-limitcycles", str(target),
+    subprocess.run([x64sc, "+saveres", "-" + std, "-warp", "-limitcycles", str(target),
                     "-exitscreenshot", os.path.abspath(a.out), "-autostart", prg],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if not os.path.isfile(a.out):
@@ -358,7 +358,7 @@ def start_monitored(a):
     prg, std = check_prg(a.prg), video(a)
     target = target_cycle(a, std)
     port = free_port()
-    proc = spawn([x64sc, "-" + std, "-warp", "-remotemonitor",
+    proc = spawn([x64sc, "+saveres", "-" + std, "-warp", "-remotemonitor",
                   "-remotemonitoraddress", f"ip4://127.0.0.1:{port}", "-autostart", prg],
                  subprocess.DEVNULL)
     try:
