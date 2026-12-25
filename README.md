@@ -12,23 +12,26 @@ By RetroDubTRVA.
 
 ## What's in it
 
-| Skill | What your agent can do with it |
-|---|---|
-| [`c64-toolchain`](skills/c64-toolchain/SKILL.md) | find the tools (`doctor`), **build** with KickAssembler showing only what matters, **run** in VICE, take a **screenshot** at an exact moment, **peek** at memory, drive the VICE **monitor** headless. One stdlib Python script, macOS/Linux/Windows |
-| [`c64-kickassembler`](skills/c64-kickassembler/SKILL.md) | KickAssembler v5 syntax, the complete directive table, idioms (sine tables, PSID import), error messages and their fixes |
-| [`c64-hardware`](skills/c64-hardware/SKILL.md) | register-level reference: memory map and banking, VIC-II, SID, CIAs, keyboard matrix, 6502 cycles and pitfalls |
-| [`c64-demo-framework`](skills/c64-demo-framework/SKILL.md) | a tested skeleton for programs that take over the machine (NMI/RESTORE-proof, NTSC/PAL detection, frame loop, clean RUN/STOP exit), music tempo on NTSC, open borders, screen blanking |
-| [`c64-code-review`](skills/c64-code-review/SKILL.md) | a hardware-correctness review against a fixed checklist, with STATIC / MEASURED / FOLLOW-UP modes |
-| [`c64-vice-debugging`](skills/c64-vice-debugging/SKILL.md) | breakpoints conditioned on raster line and cycle, cycle stopwatch, profiler, CPU history, labels from your build; symptom → cause table |
-| [`c64-disassembly`](skills/c64-disassembly/SKILL.md) | binary → KickAssembler source that rebuilds byte-identical, unpacking, separating code from data, Regenerator 2000's MCP server |
-| [`c64-sprites`](skills/c64-sprites/SKILL.md) | sprite hardware in depth, DMA cost, Y-sorted multiplexing past 8 sprites, collisions, borders, animation tables, with a building multiplexer template |
-| [`c64-sid-music`](skills/c64-sid-music/SKILL.md) | SID registers, waveforms, ADSR bug, filters, PAL and NTSC frequency tables (generated and checked), player design, SFX voice stealing, PSID format; a 3-voice player template |
-| [`c64-fli-graphics`](skills/c64-fli-graphics/SKILL.md) | FLI, AFLI, IFLI, FLD and DMA delay; cycle tables for NTSC and PAL; a stable-raster FLI template measured in VICE |
-| [`c64-game-architecture`](skills/c64-game-architecture/SKILL.md) | frame loop and state machines, entity pools, fixed point, input, collision, animation, data formats, genre patterns; a runnable game skeleton |
-| [`c64-scrolling-and-banking`](skills/c64-scrolling-and-banking/SKILL.md) | page flipping, hard and soft scrolling, tile maps, `$01`/`$DD00` banking and memory layout, d64 / Exomizer / release checklist; scroll template and release script |
+<!-- auto:start -->
+**12 skills**, 28 reference files, 9 templates and 2 scripts. `c64.py` commands: `doctor`, `build`, `run`, `shot`, `peek`, `mon`.
 
-Plus [`agents/claude-code/c64-reviewer.md`](agents/claude-code/c64-reviewer.md), a Claude
-Code subagent that runs the review in its own context.
+| Skill | What your agent can do with it | Includes |
+|---|---|---|
+| [`c64-code-review`](skills/c64-code-review/SKILL.md) | a hardware-correctness review against a fixed checklist, with STATIC / MEASURED / FOLLOW-UP modes | 1 reference |
+| [`c64-demo-framework`](skills/c64-demo-framework/SKILL.md) | a tested skeleton for programs that take over the machine (NMI/RESTORE-proof, NTSC/PAL detection, frame loop, clean RUN/STOP exit), music tempo on NTSC, open borders, screen blanking | 2 references, 3 templates |
+| [`c64-disassembly`](skills/c64-disassembly/SKILL.md) | binary → KickAssembler source that rebuilds byte-identical, unpacking, separating code from data, Regenerator 2000's MCP server | - |
+| [`c64-fli-graphics`](skills/c64-fli-graphics/SKILL.md) | FLI, AFLI, IFLI, FLD and DMA delay; cycle tables for NTSC and PAL; a stable-raster FLI template measured in VICE | 3 references, 1 template |
+| [`c64-game-architecture`](skills/c64-game-architecture/SKILL.md) | frame loop and state machines, entity pools, fixed point, input, collision, animation, data formats, genre patterns; a runnable game skeleton | 6 references, 1 template |
+| [`c64-hardware`](skills/c64-hardware/SKILL.md) | register-level reference: memory map and banking, VIC-II, SID, CIAs, keyboard matrix, 6502 cycles and pitfalls | 4 references |
+| [`c64-kickassembler`](skills/c64-kickassembler/SKILL.md) | KickAssembler v5 syntax, the complete directive table, idioms (sine tables, PSID import), error messages and their fixes | 1 reference |
+| [`c64-scrolling-and-banking`](skills/c64-scrolling-and-banking/SKILL.md) | page flipping, hard and soft scrolling, tile maps, `$01`/`$DD00` banking and memory layout, d64 / Exomizer / release checklist; scroll template and release script | 4 references, 2 templates |
+| [`c64-sid-music`](skills/c64-sid-music/SKILL.md) | SID registers, waveforms, ADSR bug, filters, PAL and NTSC frequency tables (generated and checked), player design, SFX voice stealing, PSID format; a 3-voice player template | 4 references, 1 template, 1 script |
+| [`c64-sprites`](skills/c64-sprites/SKILL.md) | sprite hardware in depth, DMA cost, Y-sorted multiplexing past 8 sprites, collisions, borders, animation tables, with a building multiplexer template | 2 references, 1 template |
+| [`c64-toolchain`](skills/c64-toolchain/SKILL.md) | find the tools (`doctor`), **build** with KickAssembler showing only what matters, **run** in VICE, take a **screenshot** at an exact moment, **peek** at memory, drive the VICE **monitor** headless. One stdlib Python script, macOS/Linux/Windows | 1 script |
+| [`c64-vice-debugging`](skills/c64-vice-debugging/SKILL.md) | breakpoints conditioned on raster line and cycle, cycle stopwatch, profiler, CPU history, labels from your build; symptom → cause table | 1 reference |
+
+Claude Code subagents: [`c64-reviewer`](agents/claude-code/c64-reviewer.md) (runs a review in its own context).
+<!-- auto:end -->
 
 ### Included: the 6502-family skills by sunsided
 
@@ -184,9 +187,10 @@ Ask your agent things like:
 python3 tests/smoke.py            # metadata + build + VICE (NTSC and PAL) + disassembly round trip
 python3 tests/smoke.py --static   # metadata only
 ```
-CI (GitHub Actions) runs the smoke test and both installers on Windows, macOS and Linux
-with KickAssembler. The VICE and Regenerator checks need those tools and a display, so they
-run locally only. They are verified on macOS (arm64).
+CI (GitHub Actions) runs the smoke test and `install.sh` on macOS with KickAssembler. Windows and Linux
+are not tested in CI. The VICE and Regenerator checks need those tools and a display, so they run locally
+only. A second action, `readme`, reruns `tools/readme.py` on every push to `main` and commits the skill
+table above, so `git pull` before your next change.
 See [AGENTS.md](AGENTS.md) for how the skills are written.
 
 ## License
